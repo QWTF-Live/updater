@@ -1,5 +1,10 @@
-!#/usr/bin/env bash
+#!/bin/bash
+set -euo pipefail
 
-docker build --tag=updater .
-docker tag updater fortressone/updater:latest
-docker push fortressone/updater:latest
+# Build with BuildKit via buildx (the legacy `docker build` builder is
+# deprecated), then tag, load and push in a single step.
+docker buildx build \
+  --tag qwtflive/updater:latest \
+  --load \
+  --push \
+  .
